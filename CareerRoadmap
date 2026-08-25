@@ -481,3 +481,342 @@ projects: [
 },
 
 ai: {
+name: "AI / ML Engineer",
+
+description:
+"AI/ML engineers develop intelligent systems using machine learning, deep learning and AI technologies.",
+
+skills: {
+"Python": 90,
+"Mathematics": 80,
+"Machine Learning": 90,
+"Deep Learning": 85,
+"Data Processing": 80,
+"Generative AI": 75
+},
+
+roadmap: [
+"Master Python",
+"Learn Linear Algebra and Probability",
+"Learn Machine Learning",
+"Learn Deep Learning",
+"Learn NLP",
+"Learn Generative AI",
+"Work with AI APIs",
+"Build AI Applications",
+"Deploy AI Models"
+],
+
+projects: [
+["Image Classification System", "Python + Deep Learning"],
+["AI Chatbot", "NLP + Generative AI"],
+["AI Career Recommendation System", "AI + Web"]
+]
+
+},
+
+cyber: {
+
+name: "Cybersecurity Analyst",
+
+description:
+"Cybersecurity professionals protect computer systems, networks and applications from cyber threats.",
+
+skills: {
+"Networking": 80,
+"Linux": 75,
+"Python": 65,
+"Cybersecurity Fundamentals": 90,
+"Ethical Hacking": 80,
+"Security Tools": 70
+},
+
+roadmap: [
+"Learn Computer Networks",
+"Learn Linux",
+"Learn Python",
+"Study Cybersecurity Fundamentals",
+"Learn Ethical Hacking",
+"Practice Web Security",
+"Learn Security Tools",
+"Perform Security Labs",
+"Prepare for Security Certifications"
+],
+
+projects: [
+["Network Scanner", "Python + Networking"],
+["Password Security Analyzer", "Cybersecurity"],
+["Web Vulnerability Scanner", "Python + Security"]
+]
+
+},
+
+cloud: {
+
+name: "Cloud Engineer",
+
+description:
+"Cloud engineers design, deploy and maintain applications and infrastructure on cloud platforms.",
+
+skills: {
+"Linux": 75,
+"Networking": 80,
+"Python": 65,
+"AWS / Azure": 90,
+"Docker": 80,
+"Kubernetes": 75
+},
+
+roadmap: [
+"Learn Linux",
+"Learn Networking",
+"Learn Cloud Fundamentals",
+"Learn AWS or Azure",
+"Learn Docker",
+"Learn Kubernetes",
+"Learn CI/CD",
+"Build Cloud Projects",
+"Learn Cloud Security"
+],
+
+projects: [
+["Cloud File Storage", "Cloud + Backend"],
+["Dockerized Web Application", "Docker + Web"],
+["Cloud Monitoring Dashboard", "Cloud + DevOps"]
+]
+
+}
+
+};
+
+
+function generateCareer() {
+
+const name = document.getElementById("name").value;
+
+if(name.trim() === "") {
+alert("Please enter your name.");
+return;
+}
+
+document.getElementById("loading").style.display = "block";
+
+setTimeout(() => {
+
+const interest =
+document.getElementById("interest").value;
+
+const data = careerData[interest];
+
+const experience =
+document.getElementById("experience").value;
+
+let baseScore = 45;
+
+if(experience === "intermediate")
+baseScore = 60;
+
+if(experience === "advanced")
+baseScore = 75;
+
+const skillsInput =
+document.getElementById("skills").value
+.toLowerCase();
+
+let skillBonus = 0;
+
+if(skillsInput.includes("python"))
+skillBonus += 5;
+
+if(skillsInput.includes("java"))
+skillBonus += 4;
+
+if(skillsInput.includes("c++"))
+skillBonus += 4;
+
+if(skillsInput.includes("sql"))
+skillBonus += 4;
+
+if(skillsInput.includes("javascript"))
+skillBonus += 4;
+
+let score = Math.min(
+100,
+baseScore + skillBonus
+);
+
+document.getElementById("studentName")
+.innerText = name;
+
+document.getElementById("careerName")
+.innerText = data.name;
+
+document.getElementById("careerTitle")
+.innerText = data.name;
+
+document.getElementById("careerDescription")
+.innerText = data.description;
+
+document.getElementById("readiness")
+.innerText = score + "%";
+
+document.getElementById("matchScore")
+.innerText = Math.min(
+100,
+score + 8
+);
+
+document.getElementById("skillCount")
+.innerText =
+Object.keys(data.skills).length;
+
+
+// Skill analysis
+
+const skillsContainer =
+document.getElementById("skillsContainer");
+
+skillsContainer.innerHTML = "";
+
+Object.entries(data.skills).forEach(
+([skill, required]) => {
+
+let current = 0;
+
+if(skillsInput.includes(skill.toLowerCase()))
+current = Math.min(required, 65);
+
+let gap = required - current;
+
+skillsContprojects: [
+["Sales Data Analyzer", "Python + Pandas"],
+["Customer Churn Prediction", "Machine Learning"],
+["Movie Recommendation System", "Machine Learning"]
+]
+
+},
+
+ai: {
+ner.innerHTML += `
+
+<div class="skill">
+
+<div class="skill-header">
+
+<strong>${skill}</strong>
+
+<span>
+${current}% / ${required}%
+</span>
+
+</div>
+
+<div class="progress">
+<div class="progress-bar"
+style="width:${current}%">
+</div>
+</div>
+<p style="margin-top:6px;color:#6b7280;">
+${
+gap <= 10
+? "✅ Good progress"
+: gap <= 30
+? "🟡 Needs improvement"
+: "🔴 High priority skill"
+}
+</p>
+</div>
+`;
+});
+// Roadmap
+const roadmap =
+document.getElementById("roadmap");
+roadmap.innerHTML = "";
+data.roadmap.forEach(
+(step, index) => {
+roadmap.innerHTML += `
+<div class="roadmap-item">
+<h3>Step ${index + 1}</h3>
+<p>${step}</p>
+</div>
+`;
+});
+// Projects
+const projects =
+document.getElementById("projects");
+projects.innerHTML = "";
+data.projects.forEach(
+project => {
+projects.innerHTML += `
+<div class="project">
+<h3>💻 ${project[0]}</h3>
+<p>Technologies: ${project[1]}</p>
+<span class="badge">
+Recommended Project
+</span>
+</div>
+`;
+});
+document.getElementById("profileSection")
+.style.display = "none";
+document.getElementById("dashboard")
+.style.display = "block";
+document.getElementById("loading")
+.style.display = "none";
+window.scrollTo(0,0);
+}, 1200);
+}
+function askAI() {
+const question =
+document.getElementById("question")
+.value.toLowerCase();
+const answer =
+document.getElementById("answer");
+if(question.trim() === "") {
+answer.innerHTML =
+"<p>Please enter your question.</p>";
+return;
+}
+let response = "";
+if(question.includes("first")) {
+response =
+"<strong>AI Recommendation:</strong><br><br>" +
+"Start with the fundamentals of your selected career. " +
+"Then move to core technical skills, followed by projects. " +
+"Do not try to learn everything at once.";
+}
+else if(question.includes("project")) {
+response =
+"<strong>AI Recommendation:</strong><br><br>" +
+"Build small projects first and gradually increase complexity. " +
+"Your projects should demonstrate the skills required for your target career.";
+}
+else if(question.includes("job")) {
+response =
+"<strong>AI Recommendation:</strong><br><br>" +
+"Focus on three areas: DSA/interview preparation, " +
+"real-world projects, and a strong GitHub/resume portfolio.";
+}
+else {
+response =
+"<strong>AI Career Assistant:</strong><br><br>" +
+"Based on your profile, follow your personalized roadmap " +
+"step by step. Focus on one major skill at a time and build " +
+"a project after learning it.";
+}
+answer.innerHTML = `
+<div class="career">
+${response}
+</div>
+`;
+}
+function resetApp() {
+document.getElementById("dashboard")
+.style.display = "none";
+document.getElementById("profileSection")
+.style.display = "block";
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
