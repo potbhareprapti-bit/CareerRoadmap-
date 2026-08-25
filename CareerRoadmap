@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CareerPath AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+header {
+    background: #111827;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+header p {
+    color: #d1d5db;
+}
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.dashboard {
+    display: none;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat {
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.06);
+}
+
+.stat h3 {
+    font-size: 15px;
+    color: #6b7280;
+}
+
+.stat p {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.career {
+    padding: 20px;
+    border-radius: 12px;
+    background: #eff6ff;
+    margin-bottom: 15px;
+}
+
+.career h3 {
+    color: #1d4ed8;
+}
+
+.skill {
+    margin-bottom: 20px;
+}
+
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 7px;
+}
+
+.progress {
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #2563eb;
+}
+
+.roadmap {
+    position: relative;
+    padding-left: 30px;
+}
+
+.roadmap-item {
+    border-left: 3px solid #2563eb;
+    padding: 0 0 25px 20px;
+    position: relative;
+}
+
+.roadmap-item::before {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    background: #2563eb;
+    border-radius: 50%;
+    left: -8px;
+    top: 0;
+}
+
+.project {
+    border: 1px solid #e5e7eb;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.project h3 {
+    margin-bottom: 8px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+#loading {
+    display: none;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width:700px) {
+    .form-grid,
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CareerPath <span>AI</span></div>
+    <p>Build Your Future Smarter 🚀</p>
+</header>
+
+<div class="container">
+<!-- PROFILE FORM -->
+
+<div class="card" id="profileSection">
+
+<h2>🎓 Create Your Profile</h2>
+
+<div class="form-grid">
+
+<div>
+<label>Name</label>
+<input type="text" id="name" placeholder="Enter your name">
+</div>
+
+<div>
+<label>Branch</label>
+<select id="branch">
+<option value="Computer Science">Computer Science</option>
+<option value="Information Technology">Information Technology</option>
+<option value="Electronics">Electronics</option>
+<option value="Mechanical">Mechanical</option>
+<option value="Civil">Civil</option>
+</select>
+</div>
+
+<div>
+<label>Programming Skills</label>
+<input type="text" id="skills"
+placeholder="Python, C++, Java, SQL">
+</div>
+
+<div>
+<label>Interest</label>
+<select id="interest">
+<option value="software">Software Development</option>
+<option value="data">Data Science</option>
+<option value="ai">Artificial Intelligence</option>
+<option value="cyber">Cybersecurity</option>
+<option value="cloud">Cloud Computing</option>
+</select>
+</div>
+
+<div>
+<label>Experience Level</label>
+<select id="experience">
+<option value="beginner">Beginner</option>
+<option value="intermediate">Intermediate</option>
+<option value="advanced">Advanced</option>
+</select>
+</div>
+
+<div>
+<label>Weekly Learning Hours</label>
+<input type="number" id="hours" value="10" min="1">
+</div>
+
+</div>
+
+<button onclick="generateCareer()">🤖 Analyze My Career</button>
+
+<div id="loading">
+    <h3>🤖 AI is analyzing your profile...</h3>
+    <p>Please wait...</p>
+</div>
+
+</div>
+
+
+<!-- DASHBOARD -->
+
+<div class="dashboard" id="dashboard">
+
+<div class="card">
+<h2>👋 Welcome, <span id="studentName"></span>!</h2>
+<p>Your personalized career analysis is ready.</p>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h3>Career Readiness</h3>
+<p id="readiness">0%</p>
+</div>
+
+<div class="stat">
+<h3>Recommended Career</h3>
+<p id="careerName" style="font-size:20px;"></p>
+</div>
+
+<div class="stat">
+<h3>Skills To Learn</h3>
+<p id="skillCount">0</p>
+</div>
+
+</div>
+
+
+<!-- CAREER -->
+
+<div class="card">
+
+<h2>🎯 Recommended Career</h2>
+
+<div class="career">
+
+<h3 id="careerTitle"></h3>
+
+<p id="careerDescription"></p>
+
+<span class="badge">
+AI Match: <span id="matchScore"></span>%
+</span>
+
+</div>
+
+</div>
+
+
+<!-- SKILL GAP -->
+
+<div class="card">
+
+<h2>📊 Skill Gap Analysis</h2>
+
+<div id="skillsContainer"></div>
+
+</div>
+
+
+<!-- ROADMAP -->
+
+<div class="card">
+
+<h2>🗺️ Personalized Learning Roadmap</h2>
+
+<div class="roadmap" id="roadmap"></div>
+
+</div>
+
+
+<!-- PROJECTS -->
+
+<div class="card">
+
+<h2>💡 Recommended Projects</h2>
+
+<div id="projects"></div>
+
+</div>
+
+
+<!-- AI ASSISTANT -->
+
+<div class="card">
+
+<h2>🤖 AI Career Assistant</h2>
+
+<textarea
+id="question"
+rows="4"
+placeholder="Ask something like: What should I learn first?">
+</textarea>
+
+<button onclick="askAI()">Ask AI</button>
+
+<div id="answer" style="margin-top:20px;"></div>
+
+</div>
+
+<button onclick="resetApp()">← Create New Profile</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+const careerData = {
+
+software: {
+
+name: "Software Developer",
+
+description:
+"Software developers design, build, test and maintain applications and software systems.",
+
+skills: {
+"Programming": 80,
+"Data Structures & Algorithms": 90,
+"Git & GitHub": 70,
+"Web Development": 75,
+"Database / SQL": 70,
+"REST APIs": 65
+},
+
+roadmap: [
+"Strengthen Programming Fundamentals",
+"Learn Data Structures & Algorithms",
+"Learn Git and GitHub",
+"Learn HTML, CSS and JavaScript",
+"Learn React",
+"Learn REST APIs",
+"Learn Backend Development",
+"Build 3 Real-World Projects",
+"Prepare for Technical Interviews"
+],
+
+projects: [
+["Student Management System", "Programming + Database"],
+["E-Commerce Website", "React + REST API"],
+["AI Resume Analyzer", "AI + Web Development"]
+]
+
+},
+
+data: {
+
+name: "Data Scientist",
+
+description:
+"Data scientists use programming, statistics and machine learning to extract insights from data.",
+
+skills: {
+"Python": 85,
+"Statistics": 80,
+"SQL": 75,
+"Pandas & NumPy": 80,
+"Data Visualization": 70,
+"Machine Learning": 85
+},
+
+roadmap: [
+"Learn Python",
+"Learn Statistics",
+"Learn SQL",
+"Master NumPy and Pandas",
+"Learn Data Visualization",
+"Learn Machine Learning",
+"Learn Deep Learning Basics",
+"Build Data Science Projects",
+"Create a Data Science Portfolio"
+],
+
+projects: [
+["Sales Data Analyzer", "Python + Pandas"],
+["Customer Churn Prediction", "Machine Learning"],
+["Movie Recommendation System", "Machine Learning"]
+]
+
+},
+
+ai: {
